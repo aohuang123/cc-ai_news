@@ -75,8 +75,8 @@ body{font-family:"Microsoft YaHei","PingFang SC","Helvetica Neue",sans-serif;min
 </div>
 
 <div class="cd">
-<div class="ct">发展人</div>
-<div class="f"><label>发展人姓名（如：王强）</label><input id="i_cp" value="王强" maxlength="20" type="text"></div>
+<div class="ct">厂商名称</div>
+<div class="f"><label>厂商名称（如：王强）</label><input id="i_cp" value="王强" maxlength="20" type="text"></div>
 </div>
 
 <button class="btn bs" onclick="saveImg()">生成图片</button>
@@ -193,17 +193,14 @@ function bgDecor(){
   firework(92,148,50);firework(658,148,50);
   firework(78,1180,36);firework(672,1180,36);
   firework(160,760,26);firework(590,760,26);
-  firework(66,1420,24);firework(684,1420,24);
   coin(62,308,20);coin(688,308,20);
   coin(55,640,17);coin(695,640,17);
   coin(74,900,24);coin(676,900,24);
-  coin(62,1250,21);coin(688,1250,21);
-  coin(148,1090,13);coin(602,1090,13);
   var conf=[[85,268,10,-.4],[665,268,10,.4],[100,552,8,.5],[650,552,8,-.5],
-            [120,1000,9,-.3],[630,1000,9,.3],[95,1078,7,.6],[660,1078,7,-.6],
+            [120,1000,9,-.3],[630,1000,9,.3],[95,1096,7,.6],[660,1096,7,-.6],
             [207,163,6,.2],[543,163,6,-.2],[70,450,6,.9],[680,450,6,-.9],
             [80,795,6,.6],[670,795,6,-.6],[100,1220,7,.5],[650,1220,7,-.5],
-            [130,1460,6,.4],[620,1460,6,-.4]];
+            [130,1232,6,.4],[620,1232,6,-.4]];
   conf.forEach(function(p,i){
     confetti(p[0],p[1],p[2],i%3===0?'#FFE9A8':(i%3===1?'#FF9A3D':'#E8564A'),p[3]);
   });
@@ -316,9 +313,9 @@ function draw(){
   x.fillText('★ 激 励 明 细 ★',CX,dy+42);
   var rows=[
     {l:'基础佣金',v:fmt(d.jc),n:'积分 '+fmt(d.jf)+' × 3',off:false},
-    {l:'日激励',v:fmt(d.rc),n:d.rc>0?'手动录入':'未录入',off:d.rc<=0},
-    {l:'批零差',v:fmt(d.pl),n:d.pl>0?'手动录入':'未录入',off:d.pl<=0},
-    {l:'红包奖励',v:fmt(d.hb),n:d.hb>0?'手动录入':'未录入',off:d.hb<=0},
+    {l:'日激励',v:fmt(d.rc),n:'',off:d.rc<=0},
+    {l:'批零差',v:fmt(d.pl),n:'',off:d.pl<=0},
+    {l:'红包奖励',v:fmt(d.hb),n:'',off:d.hb<=0},
     {l:'话费激励',v:fmt(d.hf),n:'积分 '+fmt(d.jf)+' × 8% × 36',off:false}
   ];
   var ry0=dy+100,rs=72;
@@ -335,7 +332,7 @@ function draw(){
     x.fillText(r.n,dx+dw-46,yy+25);
   });
 
-  /* === 4. 发展人 === */
+  /* === 4. 厂商名称 === */
   var py=938,pw2=380,ph=58,pxn=CX-pw2/2;
   rr(pxn-4,py+4,pw2,ph,16);x.fillStyle='rgba(60,4,8,.5)';x.fill();
   var pg=x.createLinearGradient(pxn,0,pxn+pw2,0);
@@ -345,7 +342,7 @@ function draw(){
   star5(pxn+44,py+29,17,'#FFD24A');star5(pxn+pw2-44,py+29,17,'#FFD24A');
   x.textAlign='center';x.textBaseline='middle';
   x.font='bold 34px "Microsoft YaHei"';x.fillStyle='#FFE08A';
-  var nC=['发','展','人'],ns=68;
+  var nC=['厂','商','名','称'],ns=68;
   var nx2=CX-(nC.length-1)*ns/2;
   for(var i=0;i<nC.length;i++)x.fillText(nC[i],nx2+i*ns,py+30);
   var ny=912,nw2=460,nh=66,nyx=CX-nw2/2;
